@@ -1,50 +1,133 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React, { useState } from 'react';
+import "./App.css";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Pages
+import LoginPage from './components/pages/LoginPage';
+import WelcomePage from './components/pages/WelcomePage';
+import ContentPage from './components/pages/ContentPage';
+import FilesPage from './components/pages/FilesPage';
+import UsersPage from './components/pages/UsersPage';
+import SettingsPage from './components/pages/SettingsPage';
+import InsightsPage from './components/pages/InsightsPage';
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+// Layout
+import MainLayout from './components/layout/MainLayout';
 
 function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const handleLogin = () => {
+    setIsAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+  };
+
+  // Protected Route wrapper
+  const ProtectedRoute = ({ children }) => {
+    if (!isAuthenticated) {
+      return <Navigate to="/admin/login" replace />;
+    }
+    return children;
+  };
+
   return (
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          {/* Login Route */}
+          <Route
+            path="/admin/login"
+            element={
+              isAuthenticated ? (
+                <Navigate to="/content/welcome" replace />
+              ) : (
+                <LoginPage onLogin={handleLogin} />
+              )
+            }
+          />
+          <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
+
+          {/* Protected Routes */}
+          <Route
+            path="/content/welcome"
+            element={
+              <ProtectedRoute>
+                <MainLayout
+                  headerProps={{
+                    title: 'Welcome to Directus!',
+                    subtitle: 'Get Started',
+                    breadcrumb: true
+                  }}
+                >
+                  <WelcomePage />
+                </MainLayout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/content/*"
+            element={
+              <ProtectedRoute>
+                <ContentPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/files/*"
+            element={
+              <ProtectedRoute>
+                <FilesPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/users/*"
+            element={
+              <ProtectedRoute>
+                <UsersPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/insights/*"
+            element={
+              <ProtectedRoute>
+                <InsightsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/settings/*"
+            element={
+              <ProtectedRoute>
+                <SettingsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Redirect root to login or welcome */}
+          <Route
+            path="/"
+            element={
+              <Navigate to={isAuthenticated ? "/content/welcome" : "/admin/login"} replace />
+            }
+          />
+
+          {/* Catch all - redirect to appropriate page */}
+          <Route
+            path="*"
+            element={
+              <Navigate to={isAuthenticated ? "/content/welcome" : "/admin/login"} replace />
+            }
+          />
         </Routes>
       </BrowserRouter>
     </div>
