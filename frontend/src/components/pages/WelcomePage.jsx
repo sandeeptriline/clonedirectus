@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertTriangle, ExternalLink, MessageCircle } from 'lucide-react';
+import { AlertTriangle, MessageCircle } from 'lucide-react';
 import { welcomeContent, quickLinks } from '../../data/mock';
 
 const WelcomePage = () => {
@@ -31,13 +31,13 @@ const WelcomePage = () => {
         <h3 className="text-lg font-semibold text-[#172940] mb-4">Quick links:</h3>
         <ul className="space-y-2">
           {quickLinks.map((link) => (
-            <li key={link.id}>
+            <li key={link.id} className="flex items-center gap-2">
+              <span className="text-base">{link.emoji}</span>
               <a
                 href={link.url}
-                className="inline-flex items-center gap-2 text-[#6644FF] hover:text-[#5533EE] hover:underline transition-colors"
+                className="text-[#6644FF] hover:underline transition-colors"
               >
-                <span className="text-lg">{link.emoji}</span>
-                <span>{link.title}</span>
+                {link.title}
               </a>
             </li>
           ))}
@@ -70,10 +70,10 @@ const WelcomePage = () => {
 
         <p className="text-gray-600 mb-4">With Directus, you can easily:</p>
 
-        <ul className="space-y-2 text-gray-600">
+        <ul className="space-y-2 text-gray-600 list-none pl-0">
           {welcomeContent.whatCanYouDo.map((item, index) => (
             <li key={index} className="flex items-start gap-2">
-              <span className="text-[#6644FF] mt-1.5">•</span>
+              <span className="text-[#6644FF] mt-1">•</span>
               <span>{item}</span>
             </li>
           ))}

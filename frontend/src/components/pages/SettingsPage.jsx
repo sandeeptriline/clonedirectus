@@ -1,117 +1,104 @@
 import React, { useState } from 'react';
-import {
-  User,
-  Key,
-  Bell,
-  Palette,
-  Database,
-  Shield,
-  Globe,
-  Code,
-  ChevronRight,
-  Save
-} from 'lucide-react';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
-import { Switch } from '../ui/switch';
+import { MoreVertical, ChevronRight, Search, Link2, Folder, Menu, Globe } from 'lucide-react';
 import MainLayout from '../layout/MainLayout';
-
-const settingsMenu = [
-  { id: 'project', icon: Database, label: 'Project Settings' },
-  { id: 'security', icon: Shield, label: 'Security' },
-  { id: 'roles', icon: Key, label: 'Roles & Permissions' },
-  { id: 'webhooks', icon: Globe, label: 'Webhooks' },
-  { id: 'extensions', icon: Code, label: 'Extensions' }
-];
+import { settingsNavItems, dataModelItems } from '../../data/mock';
+import * as Icons from 'lucide-react';
 
 const SettingsPage = () => {
-  const [activeSection, setActiveSection] = useState('project');
-  const [projectName, setProjectName] = useState('Directus Sandbox');
-  const [projectUrl, setProjectUrl] = useState('https://sandbox.directus.io');
-  const [darkMode, setDarkMode] = useState(false);
+  const [expandedItems, setExpandedItems] = useState({});
+
+  const getIcon = (iconName) => {
+    const Icon = Icons[iconName];
+    return Icon || Icons.Settings;
+  };
+
+  const getTypeIcon = (type) => {
+    switch(type) {
+      case 'alias': return Link2;
+      case 'collection': return Folder;
+      case 'singleton': return type === 'navigation' ? Menu : Globe;
+      case 'table': return Icons.List;
+      default: return Folder;
+    }
+  };
+
+  const rightSidebarItems = [
+    { id: 'export', label: 'Export Schema', icon: 'Download', expandable: false }
+  ];
 
   return (
     <MainLayout
-      showSecondarySidebar={false}
+      secondarySidebarItems={settingsNavItems}
+      showRightSidebar={true}
+      rightSidebarItems={rightSidebarItems}
       headerProps={{
-        title: 'Settings',
-        subtitle: 'Configuration',
-        breadcrumb: true
+        title: 'Data Model',
+        subtitle: 'Settings',
+        breadcrumb: true,
+        icon: 'Database',
+        iconColor: '#6644FF',
+        showSearch: true,
+        searchPlaceholder: 'Search Collection...',
+        showAddButton: true,
+        rightContent: (
+          <div className="flex items-center gap-2 text-sm">
+            <button className="text-[#6644FF] hover:underline">Expand All</button>
+            <span className="text-gray-400">/</span>
+            <button className="text-gray-500 hover:text-gray-700">None</button>
+          </div>
+        )
       }}
     >
-      <div className="flex gap-6">
-        {/* Settings Menu */}
-        <div className="w-64 flex-shrink-0">
-          <nav className="bg-white border border-gray-200 rounded-lg overflow-hidden">
-            {settingsMenu.map((item) => {
-              const IconComponent = item.icon;
-              const isActive = activeSection === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveSection(item.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
-                    isActive
-                      ? 'bg-[#EDE9FE] text-[#6644FF] border-l-2 border-[#6644FF]'
-                      : 'text-gray-600 hover:bg-gray-50 border-l-2 border-transparent'
-                  }`}
-                >
-                  <IconComponent className={`w-4 h-4 ${isActive ? 'text-[#6644FF]' : 'text-gray-400'}`} />
-                  <span className="text-sm font-medium">{item.label}</span>
-                  <ChevronRight className={`w-4 h-4 ml-auto ${isActive ? 'text-[#6644FF]' : 'text-gray-400'}`} />
+      {/* Data Model List */}
+      <div className="space-y-0.5">
+        {dataModelItems.map((item) => {
+          const IconComponent = getIcon(item.icon);
+          const TypeIcon = getTypeIcon(item.type);
+          
+          return (
+            <div
+              key={item.id}
+              className={`flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white transition-colors cursor-pointer group ${
+                item.indent ? 'ml-8' : ''
+              }`}
+            >
+              {/* Drag Handle */}
+              <Icons.GripVertical className="w-4 h-4 text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity" />
+              
+              {/* Type Icon */}
+              <TypeIcon className="w-4 h-4 text-gray-400" strokeWidth={1.5} />
+              
+              {/* Collection Icon */}
+              <div 
+                className="w-5 h-5 rounded flex items-center justify-center"
+                style={{ backgroundColor: `${item.color}20` }}
+              >
+                <IconComponent 
+                  className="w-3 h-3" 
+                  style={{ color: item.color }}
+                  strokeWidth={2}
+                />
+              </div>
+              
+              {/* Name */}
+              <span className="text-sm font-medium text-[#6644FF] hover:underline flex-1">
+                {item.name}
+              </span>
+              
+              {/* Actions */}
+              <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                {item.type !== 'alias' && (
+                  <button className="p-1 hover:bg-gray-100 rounded">
+                    <Icons.Pencil className="w-3.5 h-3.5 text-gray-400" />
+                  </button>
+                )}
+                <button className="p-1 hover:bg-gray-100 rounded">
+                  <MoreVertical className="w-3.5 h-3.5 text-gray-400" />
                 </button>
-              );
-            })}
-          </nav>
-        </div>
-
-        {/* Settings Content */}
-        <div className="flex-1">
-          <div className="bg-white border border-gray-200 rounded-lg p-6">
-            <h2 className="text-lg font-semibold text-[#172940] mb-6">Project Settings</h2>
-
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <Label htmlFor="projectName">Project Name</Label>
-                <Input
-                  id="projectName"
-                  value={projectName}
-                  onChange={(e) => setProjectName(e.target.value)}
-                  className="max-w-md"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="projectUrl">Project URL</Label>
-                <Input
-                  id="projectUrl"
-                  value={projectUrl}
-                  onChange={(e) => setProjectUrl(e.target.value)}
-                  className="max-w-md"
-                />
-              </div>
-
-              <div className="flex items-center justify-between max-w-md p-4 bg-gray-50 rounded-lg">
-                <div>
-                  <p className="font-medium text-[#172940]">Dark Mode</p>
-                  <p className="text-sm text-gray-500">Enable dark theme for the admin panel</p>
-                </div>
-                <Switch
-                  checked={darkMode}
-                  onCheckedChange={setDarkMode}
-                />
-              </div>
-
-              <div className="pt-4 border-t border-gray-200">
-                <Button className="bg-[#6644FF] hover:bg-[#5533EE] text-white">
-                  <Save className="w-4 h-4 mr-2" />
-                  Save Changes
-                </Button>
               </div>
             </div>
-          </div>
-        </div>
+          );
+        })}
       </div>
     </MainLayout>
   );

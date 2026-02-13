@@ -13,6 +13,7 @@ import InsightsPage from './components/pages/InsightsPage';
 
 // Layout
 import MainLayout from './components/layout/MainLayout';
+import { collections } from './data/mock';
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -56,10 +57,13 @@ function App() {
             element={
               <ProtectedRoute>
                 <MainLayout
+                  secondarySidebarItems={[{ id: 'welcome', name: 'Welcome to Directus!', icon: 'Rabbit', active: true }]}
                   headerProps={{
                     title: 'Welcome to Directus!',
                     subtitle: 'Get Started',
-                    breadcrumb: true
+                    breadcrumb: true,
+                    icon: 'Hand',
+                    iconColor: '#F59E0B'
                   }}
                 >
                   <WelcomePage />
@@ -69,7 +73,16 @@ function App() {
           />
 
           <Route
-            path="/content/*"
+            path="/content/:collectionId?"
+            element={
+              <ProtectedRoute>
+                <ContentPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/content"
             element={
               <ProtectedRoute>
                 <ContentPage />
@@ -109,6 +122,46 @@ function App() {
             element={
               <ProtectedRoute>
                 <SettingsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/explore/*"
+            element={
+              <ProtectedRoute>
+                <ContentPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/extensions/*"
+            element={
+              <ProtectedRoute>
+                <SettingsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/documentation/*"
+            element={
+              <ProtectedRoute>
+                <MainLayout
+                  secondarySidebarItems={[]}
+                  headerProps={{
+                    title: 'Documentation',
+                    subtitle: '',
+                    breadcrumb: true,
+                    icon: 'FileText',
+                    iconColor: '#6644FF'
+                  }}
+                >
+                  <div className="text-center py-16">
+                    <p className="text-gray-500">Documentation coming soon...</p>
+                  </div>
+                </MainLayout>
               </ProtectedRoute>
             }
           />
