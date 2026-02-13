@@ -19,16 +19,21 @@ const LoginPage = ({ onLogin }) => {
     setIsLoading(true);
     setError('');
 
-    // Simulate login
+    // Simulate login - trim whitespace and compare
     setTimeout(() => {
-      if (email === loginCredentials.email && password === loginCredentials.password) {
-        onLogin();
+      const trimmedEmail = email.trim().toLowerCase();
+      const trimmedPassword = password.trim();
+      
+      if (trimmedEmail === loginCredentials.email.toLowerCase() && trimmedPassword === loginCredentials.password) {
+        if (onLogin) {
+          onLogin();
+        }
         navigate('/content/welcome');
       } else {
-        setError('Invalid credentials');
+        setError('Invalid credentials. Use: admin@example.com / password');
       }
       setIsLoading(false);
-    }, 800);
+    }, 500);
   };
 
   return (
