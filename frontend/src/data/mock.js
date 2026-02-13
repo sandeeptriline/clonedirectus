@@ -2,7 +2,7 @@
 
 export const projectInfo = {
   name: "Directus Sandbox",
-  description: "Demo Instance of Directus CMS"
+  description: "Demo Instance of Directus..."
 };
 
 export const currentUser = {
@@ -16,10 +16,11 @@ export const currentUser = {
 
 export const sidebarNavItems = [
   { id: "content", icon: "Folder", label: "Content", path: "/content" },
-  { id: "files", icon: "File", label: "Files", path: "/files" },
+  { id: "files", icon: "Image", label: "File Library", path: "/files" },
   { id: "explore", icon: "Search", label: "Explore", path: "/explore" },
   { id: "insights", icon: "BarChart2", label: "Insights", path: "/insights" },
-  { id: "users", icon: "Users", label: "Users", path: "/users" },
+  { id: "documentation", icon: "FileText", label: "Documentation", path: "/documentation" },
+  { id: "users", icon: "Users", label: "User Directory", path: "/users" },
   { id: "extensions", icon: "Puzzle", label: "Extensions", path: "/extensions" },
   { id: "settings", icon: "Settings", label: "Settings", path: "/settings" }
 ];
@@ -29,74 +30,45 @@ export const bottomNavItems = [
   { id: "profile", icon: "User", label: "Profile", path: "/profile" }
 ];
 
-export const contentNavItems = [
-  { id: "welcome", icon: "Rabbit", label: "Welcome to Directus!", path: "/content/welcome", active: true }
-];
-
+// Content Collections
 export const collections = [
-  {
-    id: "articles",
-    name: "Articles",
-    icon: "FileText",
-    itemCount: 12,
-    fields: ["title", "content", "author", "status", "date_created"]
-  },
-  {
-    id: "categories",
-    name: "Categories",
-    icon: "Tag",
-    itemCount: 5,
-    fields: ["name", "slug", "description"]
-  },
-  {
-    id: "users",
-    name: "Users",
-    icon: "Users",
-    itemCount: 8,
-    fields: ["email", "first_name", "last_name", "role", "status"]
-  },
-  {
-    id: "media",
-    name: "Media",
-    icon: "Image",
-    itemCount: 45,
-    fields: ["filename", "type", "size", "uploaded_on"]
-  }
+  { id: "places", name: "Places", icon: "MapPin", color: "#F59E0B", itemCount: 1 },
+  { id: "pages", name: "Pages", icon: "File", color: "#6644FF", itemCount: 0 },
+  { id: "form_submissions", name: "Form Submissions", icon: "ClipboardList", color: "#6644FF", itemCount: 5, hasChildren: true },
+  { id: "custom_stuff", name: "Custom Stuff", icon: "Folder", color: "#6644FF", itemCount: 0, hasChildren: true },
+  { id: "navigation", name: "Navigation", icon: "Menu", color: "#6644FF", itemCount: 2 },
+  { id: "globals", name: "Globals", icon: "Globe", color: "#EC4899", itemCount: 0 },
+  { id: "redirects", name: "Redirects", icon: "CornerUpRight", color: "#6644FF", itemCount: 0 },
+  { id: "ai_prompts", name: "AI Prompts", icon: "Sparkles", color: "#6644FF", itemCount: 0 },
+  { id: "equipe", name: "Equipe", icon: "Users", color: "#6644FF", itemCount: 0 },
+  { id: "projects", name: "Projects", icon: "Briefcase", color: "#6644FF", itemCount: 0 },
+  { id: "unit", name: "Unit", icon: "Box", color: "#6644FF", itemCount: 0 },
+  { id: "events", name: "Events", icon: "Calendar", color: "#6644FF", itemCount: 0 },
+  { id: "symbol", name: "Symbol", icon: "Hash", color: "#6644FF", itemCount: 0 },
+  { id: "flussometro", name: "Flussometro", icon: "Activity", color: "#10B981", itemCount: 0 },
+  { id: "pressostati", name: "Pressostati", icon: "Gauge", color: "#F97316", itemCount: 0 },
+  { id: "componenet", name: "Componenet", icon: "Layers", color: "#6644FF", itemCount: 0 },
+  { id: "gwtest", name: "Gwtest", icon: "TestTube", color: "#8B5CF6", itemCount: 0 },
+  { id: "languages", name: "Languages", icon: "Globe2", color: "#3B82F6", itemCount: 0 }
 ];
 
-export const articles = [
-  {
-    id: "1",
-    title: "Getting Started with Directus",
-    content: "Learn how to set up and configure Directus...",
-    author: "Admin User",
-    status: "published",
-    date_created: "2024-01-15T10:30:00Z"
-  },
-  {
-    id: "2",
-    title: "Building APIs with Directus",
-    content: "Directus automatically generates REST and GraphQL APIs...",
-    author: "Admin User",
-    status: "published",
-    date_created: "2024-01-20T14:15:00Z"
-  },
-  {
-    id: "3",
-    title: "Custom Extensions Guide",
-    content: "Create custom modules, interfaces, and hooks...",
-    author: "Admin User",
-    status: "draft",
-    date_created: "2024-02-01T09:00:00Z"
-  },
-  {
-    id: "4",
-    title: "Data Modeling Best Practices",
-    content: "Tips for designing efficient data models...",
-    author: "Admin User",
-    status: "published",
-    date_created: "2024-02-10T16:45:00Z"
-  }
+// Places collection items
+export const placesItems = [
+  { id: "1", placeIcon: ["icon1", "icon2"], status: "active" }
+];
+
+// File Library
+export const fileFolders = [
+  { id: "public", name: "1. Public", icon: "Folder" },
+  { id: "private", name: "2. Private", icon: "Folder" },
+  { id: "uploads", name: "3. Uploads", icon: "Folder" },
+  { id: "system", name: "4. System", icon: "Folder" }
+];
+
+export const fileNavItems = [
+  { id: "all_files", name: "All Files", icon: "File" },
+  { id: "my_files", name: "My Files", icon: "File" },
+  { id: "recent_files", name: "Recent Files", icon: "Clock" }
 ];
 
 export const files = [
@@ -106,7 +78,7 @@ export const files = [
     type: "image/jpeg",
     size: "2.4 MB",
     uploaded_on: "2024-01-10T08:00:00Z",
-    folder: "images"
+    folder: "public"
   },
   {
     id: "2",
@@ -115,15 +87,17 @@ export const files = [
     size: "12 KB",
     uploaded_on: "2024-01-05T10:30:00Z",
     folder: "brand"
-  },
-  {
-    id: "3",
-    filename: "documentation.pdf",
-    type: "application/pdf",
-    size: "1.8 MB",
-    uploaded_on: "2024-02-15T14:00:00Z",
-    folder: "documents"
   }
+];
+
+// Users
+export const userRoles = [
+  { id: "all", name: "All Users", icon: "Users", color: "#6644FF" },
+  { id: "administrator", name: "Administrator", icon: "Shield", color: "#6644FF" },
+  { id: "content_admin", name: "Content Admin", icon: "Shield", color: "#10B981" },
+  { id: "content_manager", name: "Content Manager", icon: "Shield", color: "#F59E0B" },
+  { id: "editor", name: "Editor", icon: "Shield", color: "#3B82F6" },
+  { id: "writer", name: "Writer", icon: "Shield", color: "#EC4899" }
 ];
 
 export const usersList = [
@@ -133,24 +107,96 @@ export const usersList = [
     first_name: "Admin",
     last_name: "User",
     role: "Administrator",
-    status: "active"
+    status: "active",
+    avatar: null
   },
   {
     id: "2",
-    email: "editor@example.com",
-    first_name: "John",
-    last_name: "Editor",
-    role: "Editor",
-    status: "active"
+    email: "cms@example.com",
+    first_name: "Frontend",
+    last_name: "Bot",
+    role: "Content Manager",
+    status: "active",
+    avatar: "frontend-bot"
   },
   {
     id: "3",
-    email: "viewer@example.com",
-    first_name: "Jane",
-    last_name: "Viewer",
-    role: "Viewer",
-    status: "active"
+    email: "cms@example.com",
+    first_name: "Webmaster",
+    last_name: "--",
+    role: "Content Admin",
+    status: "active",
+    avatar: "webmaster"
+  },
+  {
+    id: "4",
+    email: "writer@example.com",
+    first_name: "Content",
+    last_name: "Writer",
+    role: "Writer",
+    status: "active",
+    avatar: "html-icon"
+  },
+  {
+    id: "5",
+    email: "content@example.com",
+    first_name: "Content",
+    last_name: "Manager",
+    role: "Content Manager",
+    status: "active",
+    avatar: "cat"
   }
+];
+
+// Insights
+export const insightsDashboards = [
+  { id: "1", name: "Form Submissions", note: "Quick dashboard to tracking performance ...", icon: "BarChart" },
+  { id: "2", name: "MyFlow", note: "--", icon: "Layout" }
+];
+
+export const insightsNavItems = [
+  { id: "form_submissions", name: "Form Submissions", icon: "BarChart" },
+  { id: "myflow", name: "MyFlow", icon: "Layout" }
+];
+
+// Settings
+export const settingsNavItems = [
+  { id: "data_model", name: "Data Model", icon: "Database", section: "settings" },
+  { id: "flows", name: "Flows", icon: "GitBranch", section: "settings" },
+  { id: "user_roles", name: "User Roles", icon: "Shield", section: "settings" },
+  { id: "access_policies", name: "Access Policies", icon: "Lock", section: "settings" },
+  { id: "divider1", divider: true },
+  { id: "settings_main", name: "Settings", icon: "Settings", section: "configuration" },
+  { id: "appearance", name: "Appearance", icon: "Palette", section: "configuration" },
+  { id: "bookmarks", name: "Bookmarks", icon: "Bookmark", section: "configuration" },
+  { id: "translations", name: "Translations", icon: "Languages", section: "configuration" },
+  { id: "ai", name: "AI", icon: "Sparkles", section: "configuration" },
+  { id: "divider2", divider: true },
+  { id: "marketplace", name: "Marketplace", icon: "Store", section: "extensions" },
+  { id: "extensions", name: "Extensions", icon: "Puzzle", section: "extensions" },
+  { id: "divider3", divider: true },
+  { id: "system_logs", name: "System Logs", icon: "FileCode", section: "system" },
+  { id: "report_bug", name: "Report Bug", icon: "Bug", section: "system" },
+  { id: "request_feature", name: "Request Feature", icon: "Lightbulb", section: "system" },
+  { id: "divider4", divider: true },
+  { id: "version", name: "Directus 11.14.0", icon: "Info", section: "info" }
+];
+
+// Data Model items
+export const dataModelItems = [
+  { id: "places", name: "Places", icon: "MapPin", color: "#F59E0B", type: "collection" },
+  { id: "block_hero", name: "block_hero", icon: "Link", color: "#6644FF", type: "alias" },
+  { id: "pages", name: "pages", icon: "Folder", color: "#6644FF", type: "collection" },
+  { id: "block_form", name: "block_form", icon: "Link", color: "#6644FF", type: "alias" },
+  { id: "block_richtext", name: "block_richtext", icon: "Link", color: "#6644FF", type: "alias" },
+  { id: "form_submissions", name: "form_submissions", icon: "Folder", color: "#6644FF", type: "collection" },
+  { id: "form_submission_values", name: "form_submission_values", icon: "List", color: "#6644FF", type: "table", indent: true },
+  { id: "block_posts", name: "block_posts", icon: "Link", color: "#6644FF", type: "alias" },
+  { id: "custom_stuff", name: "Custom_Stuff", icon: "Folder", color: "#6644FF", type: "collection" },
+  { id: "navigation", name: "navigation", icon: "Menu", color: "#6644FF", type: "singleton" },
+  { id: "navigation_items", name: "navigation_items", icon: "Link", color: "#6644FF", type: "alias", indent: true },
+  { id: "globals", name: "globals", icon: "Globe", color: "#EC4899", type: "singleton" },
+  { id: "block_gallery", name: "block_gallery", icon: "Link", color: "#6644FF", type: "alias" }
 ];
 
 export const quickLinks = [
