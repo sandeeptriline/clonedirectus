@@ -1,14 +1,14 @@
 import React from 'react';
-import { AlertTriangle, ExternalLink } from 'lucide-react';
+import { AlertTriangle, ExternalLink, MessageCircle } from 'lucide-react';
 import { welcomeContent, quickLinks } from '../../data/mock';
 
 const WelcomePage = () => {
   return (
     <div className="max-w-4xl">
       {/* Warning Banner */}
-      <div className="bg-[#FEF3C7] border border-[#F59E0B]/30 rounded-lg p-4 mb-8 flex items-start gap-3">
+      <div className="bg-[#FEF3C7] border border-[#F59E0B]/20 rounded-lg p-4 mb-8 flex items-start gap-3">
         <AlertTriangle className="w-5 h-5 text-[#F59E0B] flex-shrink-0 mt-0.5" />
-        <p className="text-sm text-[#92400E]">
+        <p className="text-sm text-[#92400E] leading-relaxed">
           Please keep in mind that this is a publicly-available demo instance that we periodically reset. DO NOT input any sensitive information or credentials.
         </p>
       </div>
