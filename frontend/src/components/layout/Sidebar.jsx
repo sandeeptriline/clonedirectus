@@ -36,7 +36,7 @@ const Sidebar = () => {
 
   return (
     <TooltipProvider delayDuration={100}>
-      <div className="flex flex-col h-screen w-[52px] bg-[#6644FF] fixed left-0 top-0 z-50">
+      <div className="flex flex-col h-screen w-[52px] bg-[#6644FF] fixed left-0 top-0 z-50 shadow-lg">
         {/* Logo */}
         <div className="flex items-center justify-center h-[52px] cursor-pointer hover:bg-white/10 transition-colors">
           <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
